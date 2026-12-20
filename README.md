@@ -50,17 +50,10 @@ npm run dist      # Windows portable EXE and zip in dist/
 
 As in the original, telemetry stays on your PC, no flight history is saved, and the passphrase is encrypted locally and can be removed with **Forget passphrase**.
 
-<<<<<<< HEAD
 * **Code:** MIT, see [LICENSE](LICENSE). Original © GrakePch; this fork's changes © Alien Edition contributors.
 * **Chinese location names:** from the Star Citizen Chinese Localization Team's [TheWanderingCitizen/SCCL](https://github.com/TheWanderingCitizen/SCCL), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 * **Sound effects:** short 1 second excerpts from *Alien* (1979).
 * **Manufacturer colours:** sampled from a community-made chart of Star Citizen HUD tints.
-=======
-- **Code:** MIT, see [LICENSE](LICENSE). Original © GrakePch; this fork's changes © Alien Edition contributors.
-- **Chinese location names:** from the Star Citizen Chinese Localization Team's [TheWanderingCitizen/SCCL](https://github.com/TheWanderingCitizen/SCCL), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- **Sound effects:** short 1 second excerpts from *Alien* (1979)
-- **Manufacturer colours:** sampled from a community-made chart of Star Citizen HUD tints.
->>>>>>> 8380183eaed43441906fe1a06f933ff0cb646e39
 
 Independent community project. Neither RSI nor Cloud Imperium Games endorses or supports it, and neither does the original author. See [third-party notices](THIRD_PARTY_NOTICES.txt) for details.
 
