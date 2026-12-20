@@ -7,7 +7,7 @@ const { ArrivalDetector } = require('./titles.cjs')
 const { createOverlay } = require('./overlay.cjs')
 const { watchReplayKey } = require('./replay-key.cjs')
 
-const product = 'Star Big Title'
+const product = 'Star Big Title Alien Edition'
 app.setName(product)
 if (!app.isPackaged && !app.commandLine.hasSwitch('user-data-dir')) {
   app.setPath('userData', path.join(app.getPath('appData'),product))
@@ -74,7 +74,7 @@ function blocked(sample) {
 function repeat() {
   if (blocked(latest)) return
   const place = detector.replayPlace(latest.hierarchy)
-  if (place) overlay.show(place, prefs.value.mode)
+  if (place) overlay.show(place, prefs.value.mode, undefined, latest)
 }
 
 async function connect(input) {
@@ -115,7 +115,7 @@ async function connect(input) {
       latest = sample
       const place = detector.next(sample, performance.now())
       if (blocked(sample)) overlay.hide()
-      else if (place) overlay.show(place, prefs.value.mode)
+      else if (place) overlay.show(place, prefs.value.mode, undefined, sample)
     },
   })
 }
@@ -126,7 +126,7 @@ function create() {
   cache = new PassphraseCache(dir, safeStorage)
   Menu.setApplicationMenu(null)
   win = new BrowserWindow({
-    width:670, height:824, minWidth:560, minHeight:500, show:false, icon,
+    width:670, height:960, minWidth:560, minHeight:500, show:false, icon,
     title:product, backgroundColor:'#10151c', titleBarStyle:'hidden',
     titleBarOverlay:{ color:'#10151c', symbolColor:'#dce4ed', height:44 },
     webPreferences:{ preload:path.join(__dirname,'release-preload.cjs'), sandbox:true,
@@ -149,6 +149,8 @@ function create() {
     overlay.setVolume(prefs.value.sound ? volume / 100 : 0)
   }
   applySound()
+  const frame = () => ({ scale:prefs.value.scale, x:prefs.value.x, y:prefs.value.y })
+  overlay.setFrame(frame())
   function handle(channel, fn) {
     ipcMain.handle(channel, (event,...args) => {
       if (event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return
@@ -165,7 +167,16 @@ function create() {
     if (!prefs.set(key,value)) error = 'settings'
     else if (error === 'settings') error = ''
     if (key === 'sound' || key === 'volume') applySound()
+    if (['scale','x','y'].includes(key)) overlay.setFrame(frame())
     refresh()
+  })
+  handle('test-readout',() => { overlay.test(prefs.value.mode) })
+  // Follow a slider while it moves; the value is saved on release.
+  handle('adjust-frame',(key,value) => {
+    const next = { ...frame(), [key]:value }
+    if (!['scale','x','y'].includes(key) || !prefs.valid(key,value)) return
+    overlay.setFrame(next)
+    if (!overlay.showing()) overlay.test(prefs.value.mode)
   })
   handle('connect',connect)
   handle('disconnect',() => disconnect())
@@ -189,7 +200,7 @@ else {
     tray?.destroy()
   })
   app.whenReady().then(() => {
-    app.setAppUserModelId('StarBigTitle.Desktop')
+    app.setAppUserModelId('StarBigTitleAlien.Desktop')
     create()
   })
 }

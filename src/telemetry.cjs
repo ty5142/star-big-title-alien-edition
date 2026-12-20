@@ -12,12 +12,26 @@ function place(value) {
   return value ? { id: value.id, display_name: value.display_name } : null
 }
 
-// Only forward fields used for arrival detection and stream health.
+const finite = value => Number.isFinite(value) ? value : null
+
+// Only forward fields used for arrival detection, stream health and the
+// terminal readout. Nothing here is stored.
 function project(raw) {
   const actor = raw.actor?.state
   const loc = actor?.location
   const ship = raw.vehicle?.state
+  const vitals = raw.actor?.vitals
+  const env = raw.actor?.environment
   return {
+    readings: {
+      jurisdiction: place(loc?.jurisdiction),
+      seated: actor?.locomotion === 'ACTOR_LOCOMOTION_STATE_SEATED',
+      gravity: finite(vitals?.gravity), pressure: finite(vitals?.pressure),
+      temperature: finite(env?.external_temperature),
+      radiation: finite(env?.ambient_radiation_rate),
+      breathable: env ? !!env.breathable_atmosphere : null,
+      vehicle: ship ? { manufacturer: ship.manufacturer || '', class_name: ship.class_name || '' } : null,
+    },
     sequence: raw.header?.sequence ?? null,
     game: raw.game?.state ?? null, menu: raw.game?.menu_open ?? null,
     availability: !raw.actor ? 'NO_ACTOR' : !actor ? 'NO_STATE' : !loc ? 'NO_LOCATION'

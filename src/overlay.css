@@ -1,10 +1,67 @@
-* { margin:0; padding:0; pointer-events:none; user-select:none }
+* { margin:0; padding:0; pointer-events:none; user-select:none; box-sizing:border-box }
+/* Phosphor colour as an RGB triple; overlay.js sets it per ship manufacturer. */
+:root { --rgb:125,255,168; --phosphor:rgb(var(--rgb)); --dim:rgba(var(--rgb),.6) }
 body {
-  display:grid; place-items:center; width:100vw; height:100vh; overflow:hidden;
-  background:transparent; color:white; font-family:"Google Sans Variable","Microsoft YaHei UI",sans-serif;
+  width:100vw; height:100vh; overflow:hidden; background:transparent;
+  font-family:"VT323","Microsoft YaHei UI",monospace; color:var(--phosphor);
 }
-#titles { text-align:center; width:100vw; white-space:nowrap }
-#title,#subtitle { width:max-content; margin:auto; font-weight:700; font-variation-settings:"GRAD" 170; line-height:1.06 }
-#title { letter-spacing:-.044em; padding-right:.044em }
-#subtitle { margin-top:1.85vh; letter-spacing:.19em; padding-left:.19em; line-height:1.25 }
-#subtitle:empty { display:none }
+/* A terminal panel in the lower left of the game window. */
+/* Size comes from --scale; left/top are set by overlay.js from the saved position. */
+.panel {
+  --scale:1; position:absolute; left:3vw; top:70vh; max-width:94vw;
+  font-size:calc(var(--scale) * max(16px, 3.3vh));
+  padding:.5em .65em .55em; border:1px solid rgba(var(--rgb),.35);
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.28) 2px 3px),
+    radial-gradient(ellipse at 30% 40%, rgba(var(--rgb),.09), rgba(var(--rgb),.02)),
+    rgba(2,7,5,.84);
+  box-shadow:0 0 .7em rgba(var(--rgb),.18), inset 0 0 .9em rgba(var(--rgb),.10);
+  overflow:hidden; transform-origin:50% 50%;
+}
+.screen {
+  font:inherit; font-size:1em; line-height:1.18; letter-spacing:.04em;
+  white-space:pre-wrap; word-break:break-word;
+  text-shadow:0 0 .25em rgba(var(--rgb),.85), 0 0 .8em rgba(var(--rgb),.35);
+}
+.screen .prompt { color:var(--phosphor) }
+.screen .field { color:var(--dim) }
+.screen .cursor { display:inline-block; width:.55em; height:.95em; margin-left:.08em;
+  vertical-align:-.12em; background:var(--phosphor); box-shadow:0 0 .4em var(--phosphor);
+  animation:blink 1s steps(1) infinite }
+@keyframes blink { 50% { opacity:0 } }
+@keyframes flicker { 0%,100% { opacity:1 } 47% { opacity:.94 } 48% { opacity:1 } 81% { opacity:.97 } }
+/* CRT power on: a dot stretches into a bright line, the line opens into the
+   picture with a flash, overshoots and settles with a flicker. */
+.panel.on { animation:crt-on .52s cubic-bezier(.25,.8,.3,1) both, flicker 4s steps(1) .6s infinite }
+.panel.off { animation:crt-off .34s ease-in forwards }
+@keyframes crt-on {
+  0%   { transform:scale(.01,.012); filter:brightness(6) saturate(.3); opacity:1 }
+  16%  { transform:scale(1,.012);   filter:brightness(5) saturate(.4) }
+  24%  { transform:scale(1,.012);   filter:brightness(4.5) saturate(.5) }
+  46%  { transform:scale(1,1.08);   filter:brightness(2.4) }
+  60%  { transform:scale(1,.96);    filter:brightness(1.5); opacity:.8 }
+  70%  { transform:scale(1,1.015);  filter:brightness(1.2); opacity:1 }
+  80%  { opacity:.75 }
+  86%  { opacity:1 }
+  100% { transform:none; filter:none; opacity:1 }
+}
+/* CRT power off: collapse to a line, then a dot, then out. */
+@keyframes crt-off {
+  0%   { transform:none; filter:none; opacity:1 }
+  50%  { transform:scale(1,.012);   filter:brightness(5) saturate(.4); opacity:1 }
+  80%  { transform:scale(.015,.012); filter:brightness(7) saturate(.2); opacity:1 }
+  100% { transform:scale(0,0); filter:brightness(7); opacity:0 }
+}
+/* Bright phosphor layer: lights the line and flashes as the picture opens. */
+.panel::before { content:''; position:absolute; inset:0; z-index:2; opacity:0;
+  background:color-mix(in srgb, var(--phosphor) 55%, white);
+  box-shadow:0 0 1.2em var(--phosphor), 0 0 .3em color-mix(in srgb, var(--phosphor) 20%, white) }
+.panel.on::before { animation:flash-on .52s linear both }
+.panel.off::before { animation:flash-off .34s linear forwards }
+@keyframes flash-on { 0%,23% { opacity:1 } 30% { opacity:.38 } 40% { opacity:.18 } 55% { opacity:.06 } 100% { opacity:0 } }
+@keyframes flash-off { 0% { opacity:0 } 30% { opacity:.12 } 42% { opacity:.3 } 50%,100% { opacity:1 } }
+/* A faint refresh band rolling down the screen. */
+.panel::after { content:''; position:absolute; left:0; right:0; top:0; height:35%;
+  background:linear-gradient(to bottom, transparent, rgba(var(--rgb),.075) 55%, rgba(var(--rgb),.11) 62%, transparent);
+  animation:roll 6.5s linear .5s infinite; transform:translateY(-110%) }
+@keyframes roll { to { transform:translateY(310%) } }

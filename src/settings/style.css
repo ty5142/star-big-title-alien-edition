@@ -51,12 +51,19 @@ h2 svg { color:var(--md-sys-color-primary) }
 #hint.warning { color:var(--md-sys-color-error) }
 #mode { margin:14px 0 }
 #sample {
+  position:relative; overflow:hidden; margin-top:14px;
   background:center/cover no-repeat url('crusader.webp');
-  border-radius:13px; display:grid; place-items:center;
-  text-align:center; height:clamp(112px,100vh - 656px,200px); color:white; line-height:1.08 }
-#primary { font-size:clamp(45px,9vh,82px); font-weight:700; letter-spacing:-.044em; font-variation-settings:'GRAD' 170 }
-#secondary { font-size:15px; letter-spacing:.19em; padding-left:.19em; font-weight:700; margin-top:7px }
-#secondary:empty { display:none }
+  border-radius:13px; aspect-ratio:16/9; max-height:200px; width:100% }
+#mini { position:absolute; padding:.5em .65em .55em; color:#7dffa8;
+  border:1px solid rgba(125,255,168,.35);
+  background:repeating-linear-gradient(to bottom,transparent 0 1px,rgba(0,0,0,.28) 1px 2px),rgba(0,14,6,.82) }
+#mini pre { margin:0; font:1em/1.18 'VT323',monospace; letter-spacing:.04em; white-space:pre;
+  text-shadow:0 0 .25em rgba(125,255,168,.8) }
+.slide { display:flex; align-items:center; gap:8px; margin-top:6px }
+.slide label { width:96px; flex:none; color:#c9d5e2 }
+.slide md-slider { flex:1; min-width:0; --md-slider-inactive-track-color:#43576b }
+.slide output { min-width:4.5ch; text-align:right; font-variant-numeric:tabular-nums }
+#testReadout { margin:-8px -9px -8px 0 }
 #ui { width:54%; max-width:270px }
 .language,.sound { padding-block:16px }
 .sound h2 { white-space:nowrap }
@@ -75,6 +82,5 @@ pre { white-space:pre-wrap; user-select:text; overflow-wrap:anywhere; font:12px/
   main { gap:8px; padding-block:5px }
   section {padding-block:13px}
   #mode { margin:11px 0 }
-  #sample {height:clamp(110px,100vh - 600px,170px)}
   .controls {margin:13px 0 7px}
 }

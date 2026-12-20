@@ -18,7 +18,7 @@ fs.writeFileSync(dir+'app.ico',await pngToIco(images))
 const notices = ['THIRD_PARTY_NOTICES.txt','LICENSE','sdk/NOTICE','sdk/LICENSE']
   .map(file => fs.readFileSync(file,'utf8'))
 for (const pkg of ['@mdi/js','@material/web','lit','lit-html','lit-element','@lit/reactive-element','tslib',
-  '@fontsource-variable/google-sans','electron','@grpc/grpc-js','@grpc/proto-loader','koffi']) {
+  '@fontsource-variable/google-sans','@fontsource/vt323','electron','@grpc/grpc-js','@grpc/proto-loader','koffi']) {
   const base = 'node_modules/'+pkg
   const license = fs.readdirSync(base).find(f=>/^licen[cs]e(\.(md|txt))?$/i.test(f))
   if (!license) throw new Error('Missing license for '+pkg)

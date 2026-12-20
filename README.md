@@ -1,29 +1,58 @@
-# Star Big Title
+# Star Big Title · Alien Edition
 
 English · [简体中文](README.zh-CN.md)
 
-A cinematic location title overlay for Star Citizen, inspired by Control and powered by the official Telemetry API.
+> **A community fork of [Star Big Title](https://github.com/GrakePch/star-big-title) by [GrakePch](https://github.com/GrakePch).**
+> All of the original app, including the telemetry connection, arrival detection, settings and Chinese place names, is GrakePch's work. This edition changes how arrivals are shown. Please send questions about this edition to this fork's GitHub issues, not to the original author.
 
-When you arrive somewhere new, the location name fills the center of the screen for three seconds. Choose English, Chinese, or English with Chinese subtitles. You can adjust the sound or turn it off.
+When you arrive somewhere new in Star Citizen, a green-screen terminal in the style of the Nostromo's computer in *Alien* (1979) types out where you are, powered by the official Telemetry API.
 
 <p align="center">
-  <img src="docs/settings-en.png" width="500" alt="Star Big Title settings showing a bilingual Crusader title and sound at 35%">
+  <img src="docs/readout.png" width="720" alt="Green terminal readout: LOCATION FIX ACQUIRED, system, planet, moon, site, jurisdiction, gravity, temperature and radiation, and a short description">
+</p>
+
+## What this edition adds
+
+- **Terminal readout:** location chain (system, planet, moon, site), jurisdiction, live readings and a short description, typed out line by line in a retro terminal font (VT323).
+- **Readings on foot:** gravity, temperature, radiation and whether the air is breathable. When you're seated, the readout shows the location, jurisdiction and description only.
+- **CRT animation:** the panel powers on from a dot to a line to a picture with a flash, shows a rolling refresh band while it's up, and collapses back to a dot when it closes.
+- **Sound design:** an opening chime, screen chatter while typing, a chirp at the end of each line, the Nostromo's hum underneath and a glitch-out on close. The loops play gaplessly.
+- **Colour by ship manufacturer:** while you're at the controls, the screen takes your ship maker's HUD tint (Aegis, Anvil, ARGO, CNOU, Banu, Crusader, Drake, Esperia, Kruger, MISC, Origin, Aopoa, RSI and more). On foot it stays green.
+- **Size and position:** settings sliders scale and move the panel, with a live preview on screen.
+
+<p align="center">
+  <img src="docs/manufacturer-colours.png" width="720" alt="The readout in each manufacturer colour">
+</p>
+
+<p align="center">
+  <img src="docs/settings-en.png" width="420" alt="Settings with the Readout frame section: preview, size, left–right and top–bottom sliders">
 </p>
 
 ## Quick start
 
-1. Download the **Windows x64** EXE from **Releases** and run it.
+1. Download the **Windows x64** EXE from **Releases** and run it. Windows may warn that the app is unsigned. Choose **More info → Run anyway**.
 2. In Star Citizen, open **Options → Comms, FOIP, VR &amp; Head Tracking**. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**.
-3. Click **Game Telemetry Passphrase** to copy it. Paste it into Star Big Title and click **Connect**.
+3. Click **Game Telemetry Passphrase** to copy it, paste it into the app and click **Connect**.
 
-Keep the game in the foreground. Windowed or borderless mode works best. Press **Ctrl + Alt + F8** to replay the current title. Closing Settings leaves the app running in the system tray.
+Keep the game in the foreground. Windowed or borderless mode works best. Press **Ctrl + Alt + F8** to replay the current location. Use **Show on screen** in settings to place the panel without travelling. Closing settings leaves the app running in the system tray.
+
+This edition uses its own app name and settings folder, so it can be installed alongside the original.
+
+## Build from source
+
+```
+npm install
+npm test
+npm run dist      # Windows portable EXE and zip in dist/
+```
 
 ## Privacy and licensing
 
-Telemetry stays on your PC. The app saves no flight history. It encrypts your passphrase locally for automatic reconnection. Select **Forget passphrase** to remove it.
+As in the original, telemetry stays on your PC, no flight history is saved, and the passphrase is encrypted locally and can be removed with **Forget passphrase**.
 
-The original code and sound are licensed under [MIT](LICENSE). Chinese location names come from the Star Citizen Chinese Localization Team’s [TheWanderingCitizen/SCCL](https://github.com/TheWanderingCitizen/SCCL) project. The translations and their adaptations are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Code:** MIT, see [LICENSE](LICENSE). Original © GrakePch; this fork's changes © Alien Edition contributors.
+- **Chinese location names:** from the Star Citizen Chinese Localization Team's [TheWanderingCitizen/SCCL](https://github.com/TheWanderingCitizen/SCCL), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Sound effects:** short excerpts from *Alien* (1979) and the "Nostromo boot sequence / Interface 2037" fan video. All rights belong to their owners. They are included for non-commercial fan use and are **not** covered by the MIT license.
+- **Manufacturer colours:** sampled from a community-made chart of Star Citizen HUD tints.
 
-Independent community project. Neither RSI nor Cloud Imperium Games endorses or supports it. See [third-party notices](THIRD_PARTY_NOTICES.txt) for details.
-
-**Support and privacy** · [i@grakep.ch](mailto:i@grakep.ch)
+Independent community project. Neither RSI nor Cloud Imperium Games endorses or supports it, and neither does the original author. See [third-party notices](THIRD_PARTY_NOTICES.txt) for details.

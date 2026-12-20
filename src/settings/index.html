@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-  <title>Star Big Title</title>
+  <title>Star Big Title Alien Edition</title>
   <link rel="stylesheet" href="../../node_modules/@fontsource-variable/google-sans/full.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/vt323/400.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="bundle.js"></script>
 </head>
 <body>
-  <header><img src="mark.svg" alt="" width="26" height="26">Star Big Title</header>
+  <header><img src="mark.svg" alt="" width="26" height="26">Star Big Title · Alien Edition</header>
   <main hidden>
     <div class="row head"><h1 data-text="settings"></h1><span id="status" role="status"></span></div>
     <section>
@@ -36,9 +37,19 @@
         <md-outlined-segmented-button data-value="zh"></md-outlined-segmented-button>
         <md-outlined-segmented-button data-value="both"></md-outlined-segmented-button>
       </md-outlined-segmented-button-set>
-      <div id="sample" aria-live="polite">
-        <div><strong id="primary"></strong><div id="secondary" lang="zh-CN"></div></div>
+    </section>
+    <section id="frameSection">
+      <div class="row">
+        <h2><svg data-icon="frame"></svg><span data-text="frame"></span></h2>
+        <md-text-button id="testReadout" data-text="test"></md-text-button>
       </div>
+      <div id="sample"><div id="mini"><pre></pre></div></div>
+      <div class="slide"><label for="scale" data-text="size"></label>
+        <md-slider id="scale" min="50" max="200" step="5"></md-slider><output id="scaleOut" for="scale"></output></div>
+      <div class="slide"><label for="x" data-text="horizontal"></label>
+        <md-slider id="x" min="0" max="100" step="1"></md-slider><output id="xOut" for="x"></output></div>
+      <div class="slide"><label for="y" data-text="vertical"></label>
+        <md-slider id="y" min="0" max="100" step="1"></md-slider><output id="yOut" for="y"></output></div>
     </section>
     <section class="row sound">
       <h2><svg data-icon="sound"></svg><label for="sound" data-text="sound"></label></h2>
@@ -57,11 +68,12 @@
     <footer class="row"><span data-text="tray"></span><md-text-button id="about" data-text="about"></md-text-button></footer>
   </main>
   <md-dialog id="info">
-    <div slot="headline">Star Big Title <small id="version"></small></div>
+    <div slot="headline">Star Big Title · Alien Edition <small id="version"></small></div>
     <div slot="content">
       <p data-text="help"></p><p data-text="privacy"></p><p data-text="credits"></p>
       <p data-text="scope"></p>
-      <p><span data-text="contact"></span>　<span class="email">i@grakep.ch</span></p>
+      <p><span data-text="contact"></span>　<span class="email" data-text="contactWhere"></span></p>
+      <p data-text="fork"></p>
       <md-text-button id="licenses" data-text="licenses"></md-text-button>
       <pre hidden id="notice"></pre>
     </div>

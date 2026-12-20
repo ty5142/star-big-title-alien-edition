@@ -9,6 +9,8 @@
 !/README.zh-CN.md
 !/docs/
 !/docs/settings-en.png
+!/docs/readout.png
+!/docs/manufacturer-colours.png
 !/LICENSE
 !/THIRD_PARTY_NOTICES.txt
 
@@ -26,14 +28,22 @@
 !/src/stream.cjs
 !/src/telemetry.cjs
 !/src/titles.cjs
+!/src/readout.cjs
+!/src/tints.cjs
 !/src/overlay.cjs
 !/src/overlay-preload.cjs
 !/src/overlay.html
 !/src/overlay.css
 !/src/overlay.js
 !/src/arrival.wav
+!/src/chatter.wav
+!/src/chime.wav
+!/src/lineend.wav
+!/src/hum.wav
+!/src/close.wav
 !/src/data/
 !/src/data/locations.json
+!/src/data/descriptions.json
 !/src/settings/
 !/src/settings/index.html
 !/src/settings/style.css
@@ -57,3 +67,5 @@
 !/tests/passphrase.test.cjs
 !/tests/preferences.test.cjs
 !/tests/titles.test.cjs
+!/tests/readout.test.cjs
+!/tests/tints.test.cjs

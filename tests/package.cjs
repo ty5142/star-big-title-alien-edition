@@ -5,7 +5,7 @@ const file = path.resolve(process.argv[2] || 'dist','win-unpacked/resources/app.
 const files = asar.listPackage(file).map(p=>p.replaceAll('\\','/'))
 const manifest = JSON.parse(asar.extractFile(file,'package.json'))
 assert.equal(manifest.main,'src/release.cjs')
-assert.equal(manifest.productName,'Star Big Title')
+assert.equal(manifest.productName,'Star Big Title Alien Edition')
 assert.equal(manifest.license,'MIT')
 const notices = asar.extractFile(file,path.join('src','settings','LICENSES.txt')).toString('utf8')
 for (const name of ['LICENSE','THIRD_PARTY_NOTICES.txt','sdk/NOTICE','sdk/LICENSE']) {
@@ -24,8 +24,8 @@ for (const path of ['src/settings/bundle.js','src/overlay.html','src/release.cjs
   assert.ok(files.includes('/'+path),path)
 }
 assert.ok(files.some(p=>p.endsWith('/koffi.node')))
-assert.deepEqual(files.filter(p=>/\.(wav|mp3|ogg|flac)$/i.test(p)),['/src/arrival.wav'])
-const cue = path.join('src','arrival.wav')
+assert.deepEqual(files.filter(p=>/\.(wav|mp3|ogg|flac)$/i.test(p)),['/src/chatter.wav','/src/chime.wav','/src/close.wav','/src/hum.wav','/src/lineend.wav'])
+const cue = path.join('src','chime.wav')
 assert.ok(asar.extractFile(file,cue).equals(require('node:fs').readFileSync(cue)))
 assert.ok(!files.includes('/src/settings/horizon.png'))
 for (const name of ['mark.svg','app.ico','crusader.webp']) {

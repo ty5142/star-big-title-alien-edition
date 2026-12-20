@@ -1,5 +1,11 @@
 # 星际公民大标题叠加层
 
+> **本项目是 [GrakePch](https://github.com/GrakePch) 的 [Star Big Title](https://github.com/GrakePch/star-big-title) 的社区分支（Alien Edition）。**
+> 原版应用的遥测连接、抵达检测、设置与中文地名均为 GrakePch 的成果。本分支将抵达提示改为《异形》（1979）风格的绿色终端信息框。关于本版本的问题请在本分支的 GitHub 提交 Issue，请勿联系原作者。详见英文 [README](README.md)。
+>
+> 以下为原版说明（联系方式已移除）。
+
+
 [English](README.md) · 简体中文
 
 一款为《星际公民》打造的电影感地点标题叠加工具，灵感来自《控制》，基于官方遥测 API 实现。
@@ -26,4 +32,4 @@
 
 本项目由社区独立开发，未获 RSI 或 Cloud Imperium Games 背书或支持。详见[第三方声明](THIRD_PARTY_NOTICES.txt)。
 
-**技术支持与隐私咨询** · [i@grakep.ch](mailto:i@grakep.ch)
+**技术支持**：请在本分支的 GitHub 页面提交 Issue。

@@ -1,10 +1,12 @@
-Star Big Title
+Star Big Title · Alien Edition
+(community fork of Star Big Title by GrakePch, https://github.com/GrakePch/star-big-title)
 许可范围与第三方声明 / License scope and third-party notices
 
 Star Big Title 是独立的非官方工具，未获 RSI 或 Cloud Imperium Games 背书或支持。
 Star Big Title is an independent, unofficial tool. Neither RSI nor Cloud
 Imperium Games endorses or supports it.
-技术支持与隐私咨询 / Support and privacy inquiries  i@grakep.ch
+技术支持 / Support for this edition: open an issue on this fork's GitHub page.
+The original author does not support this fork.
 
 1. 项目原创内容 / Original work
 
@@ -87,6 +89,7 @@ Material Design Icons by Pictogrammers (@mdi/js)
     https://pictogrammers.com/docs/general/license/
     https://www.apache.org/licenses/LICENSE-2.0
 
+VT323 font (@fontsource/vt323)    SIL Open Font License 1.1
 Material Web (@material/web)    Apache License 2.0
 Lit (lit, lit-html, lit-element, @lit/reactive-element)    BSD-3-Clause
 TypeScript helpers (tslib)    0BSD
@@ -101,3 +104,26 @@ Koffi (koffi, @koromix/koffi-win32-x64)    MIT
 其余依赖适用各自随附的许可。构建工具的许可仅适用于相应工具和所含材料。
 Other dependencies retain the licenses supplied with their respective
 packages. Build tools and any materials they supply retain their own terms.
+
+
+7. Alien Edition additions
+
+Code changes in this fork (terminal readout, CRT animation, frame size and
+position, manufacturer colours, sound playback) are covered by the MIT
+license in LICENSE, alongside the original author's copyright.
+
+Sound effects. src/chime.wav, src/chatter.wav, src/lineend.wav, src/hum.wav
+and src/close.wav are short excerpts (under two seconds each), cleaned of
+background noise and in some cases pitch-shifted, taken from:
+  - Alien (1979), the Nostromo computer scenes: chime, chatter, line end, hum
+  - the "Nostromo boot sequence / Interface 2037" fan video: close
+All rights in these sounds belong to their respective owners. They are
+included for non-commercial fan use and are NOT covered by the MIT license.
+Remove or replace them if you redistribute this project in a way their
+owners would not permit. src/arrival.wav (original, MIT) is kept unused.
+
+Manufacturer colours in src/tints.cjs are sampled from a community-made
+chart of Star Citizen manufacturer HUD tints ("Made by the community").
+
+Location descriptions in src/data/descriptions.json were written for this
+fork and are covered by the MIT license.
