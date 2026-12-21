@@ -1,6 +1,6 @@
 const { titleText } = require('./titles.cjs')
 const descriptions = require('./data/descriptions.json')
-const { tintFor } = require('./tints.cjs')
+const { tintFor, GREEN } = require('./tints.cjs')
 
 const isSystem = id => /SolarSystem$/i.test(id)
 const isStar = id => /Star$/i.test(id)
@@ -59,7 +59,7 @@ function readingsLine(r) {
 
 // Turn an announced place into terminal lines. `hierarchy` is the full path the
 // game reported; the readout stops at the announced place.
-function readout(place, hierarchy, readings, mode = 'en') {
+function readout(place, hierarchy, readings, mode = 'en', matchTint = true, base = GREEN.rgb) {
   const end = hierarchy?.findIndex(p => p.id === place.id) ?? -1
   const path = end >= 0 ? hierarchy.slice(0, end + 1) : [place]
   const name = p => titleText(p, mode === 'both' ? 'en' : mode).title
@@ -87,7 +87,9 @@ function readout(place, hierarchy, readings, mode = 'en') {
   if (measured) lines.push('  ' + measured)
   const note = [kind(place), atmosphere(readings)].filter(Boolean).join('. ')
   if (note) lines.push('> ' + note + '.')
-  return { lines, tint: tintFor(readings?.vehicle).rgb }
+  // Matching on: the ship maker's colour (green on foot or for an unknown
+  // maker). Matching off: the colour picked in settings, everywhere.
+  return { lines, tint: matchTint ? tintFor(readings?.vehicle).rgb : base }
 }
 
 module.exports = { readout, kind, atmosphere, readingsLine }

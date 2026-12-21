@@ -54,15 +54,30 @@ h2 svg { color:var(--md-sys-color-primary) }
   position:relative; overflow:hidden; margin-top:14px;
   background:center/cover no-repeat url('crusader.webp');
   border-radius:13px; aspect-ratio:16/9; max-height:200px; width:100% }
-#mini { position:absolute; padding:.5em .65em .55em; color:#7dffa8;
-  border:1px solid rgba(125,255,168,.35);
-  background:repeating-linear-gradient(to bottom,transparent 0 1px,rgba(0,0,0,.28) 1px 2px),rgba(0,14,6,.82) }
+#mini { --mini-rgb:125,255,168; --bg:1; position:absolute; padding:.5em .65em .55em; color:rgb(var(--mini-rgb));
+  border:1px solid rgba(var(--mini-rgb),calc(.35 * var(--bg)));
+  background:repeating-linear-gradient(to bottom,transparent 0 1px,rgba(0,0,0,calc(.28 * var(--bg))) 1px 2px),
+    rgba(0,14,6,calc(.82 * var(--bg))) }
 #mini pre { margin:0; font:1em/1.18 'VT323',monospace; letter-spacing:.04em; white-space:pre;
-  text-shadow:0 0 .25em rgba(125,255,168,.8) }
+  text-shadow:0 0 .25em rgba(var(--mini-rgb),.8) }
 .slide { display:flex; align-items:center; gap:8px; margin-top:6px }
 .slide label { width:96px; flex:none; color:#c9d5e2 }
 .slide md-slider { flex:1; min-width:0; --md-slider-inactive-track-color:#43576b }
 .slide output { min-width:4.5ch; text-align:right; font-variant-numeric:tabular-nums }
+.tint { margin-top:10px }
+/* Colour bar: soft phosphor hues around the wheel. */
+#hue { --pick:rgb(125,255,168); flex:1; min-width:0; height:12px; margin:0 6px; border-radius:6px;
+  appearance:none; cursor:pointer; outline-offset:4px;
+  background:linear-gradient(to right, hsl(0 100% 75%), hsl(60 100% 75%), hsl(120 100% 75%),
+    hsl(180 100% 75%), hsl(240 100% 80%), hsl(300 100% 78%), hsl(360 100% 75%)) }
+#hue::-webkit-slider-thumb { appearance:none; width:20px; height:20px; border-radius:50%;
+  background:var(--pick); border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.6) }
+#swatch { width:22px; height:22px; flex:none; border-radius:6px; background:var(--pick);
+  box-shadow:0 0 8px var(--pick) }
+#resetHue { margin-right:-9px }
+.colour.off label, .colour.off #hue, .colour.off #swatch { opacity:.35; filter:grayscale(1) }
+.colour.off #hue { cursor:not-allowed }
+.tint label { color:#c9d5e2 }
 #testReadout { margin:-8px -9px -8px 0 }
 #ui { width:54%; max-width:270px }
 .language,.sound { padding-block:16px }

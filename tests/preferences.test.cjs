@@ -11,15 +11,15 @@ test('upgrade language-only settings and preserve disabled audio and zero volume
   const file = path.join(dir,'settings.json')
   fs.writeFileSync(file,JSON.stringify({mode:'zh',ui:'en'}))
   const prefs = preferences(dir,'zh-CN')
-  assert.deepEqual(prefs.value,{mode:'zh',ui:'en',sound:true,volume:50,scale:100,x:3,y:92})
+  assert.deepEqual(prefs.value,{mode:'zh',ui:'en',sound:true,volume:50,tint:true,hue:140,scale:100,x:3,y:92,bg:100})
   assert.ok(prefs.set('volume',0))
   assert.ok(prefs.set('sound',false))
   for (const n of [-1,101,0.1,NaN,null,'35',true]) assert.equal(prefs.set('volume',n),false)
   assert.equal(prefs.set('sound','false'),false)
   assert.equal(prefs.set('unknown',1),false)
-  assert.deepEqual(preferences(dir,'zh-CN').value,{mode:'zh',ui:'en',sound:false,volume:0,scale:100,x:3,y:92})
+  assert.deepEqual(preferences(dir,'zh-CN').value,{mode:'zh',ui:'en',sound:false,volume:0,tint:true,hue:140,scale:100,x:3,y:92,bg:100})
   fs.writeFileSync(file,JSON.stringify({sound:false,volume:150,mode:'en'}))
-  assert.deepEqual(preferences(dir,'zh-CN').value,{mode:'en',ui:'zh',sound:false,volume:50,scale:100,x:3,y:92})
+  assert.deepEqual(preferences(dir,'zh-CN').value,{mode:'en',ui:'zh',sound:false,volume:50,tint:true,hue:140,scale:100,x:3,y:92,bg:100})
 })
 
 test('frame size and position are validated and saved', t => {
@@ -33,4 +33,35 @@ test('frame size and position are validated and saved', t => {
   for (const n of [-1,101,'5']) assert.equal(prefs.set('x',n),false)
   const again = preferences(dir,'en').value
   assert.deepEqual([again.scale,again.x,again.y],[150,100,0])
+})
+
+test('manufacturer colour matching can be switched off and stays off', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'title-prefs-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const prefs = preferences(dir,'en')
+  assert.equal(prefs.value.tint,true)
+  assert.ok(prefs.set('tint',false))
+  assert.equal(prefs.set('tint','no'),false)
+  assert.equal(preferences(dir,'en').value.tint,false)
+})
+
+test('the picked colour is validated and saved', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'title-prefs-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const prefs = preferences(dir,'en')
+  assert.equal(prefs.value.hue,140)
+  assert.ok(prefs.set('hue',210))
+  for (const v of [-1,360,12.5,'30']) assert.equal(prefs.set('hue',v),false)
+  assert.equal(preferences(dir,'en').value.hue,210)
+})
+
+test('background opacity is validated and saved', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'title-prefs-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const prefs = preferences(dir,'en')
+  assert.equal(prefs.value.bg,100)
+  assert.ok(prefs.set('bg',0))
+  assert.ok(prefs.set('bg',45))
+  for (const v of [-5,101,2.5,'50']) assert.equal(prefs.set('bg',v),false)
+  assert.equal(preferences(dir,'en').value.bg,45)
 })

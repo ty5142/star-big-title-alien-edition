@@ -3,6 +3,8 @@
 > **本项目是 [GrakePch](https://github.com/GrakePch) 的 [Star Big Title](https://github.com/GrakePch/star-big-title) 的社区分支（Alien Edition）。**
 > 原版应用的遥测连接、抵达检测、设置与中文地名均为 GrakePch 的成果。本分支将抵达提示改为《异形》（1979）风格的绿色终端信息框。关于本版本的问题请在本分支的 GitHub 提交 Issue，请勿联系原作者。详见英文 [README](README.md)。
 >
+> **AI 声明：** 本分支的改动（代码、音效剪辑与处理、地点描述、说明文字与截图）由 Anthropic 的 AI 模型 Claude 按照 ty5142 的指示制作，ty5142 负责选择音效、配色与设计，并在游戏中测试和审核。本声明仅涉及本分支的改动，原版 Star Big Title 为 GrakePch 的作品。
+>
 > 以下为原版说明（联系方式已移除）。
 
 

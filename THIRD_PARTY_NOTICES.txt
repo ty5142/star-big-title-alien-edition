@@ -127,3 +127,10 @@ chart of Star Citizen manufacturer HUD tints ("Made by the community").
 
 Location descriptions in src/data/descriptions.json were written for this
 fork and are covered by the MIT license.
+
+AI disclosure. This fork's changes (code, sound editing, location
+descriptions, documentation and screenshots) were produced with Claude, an
+AI model by Anthropic, at the direction of the fork maintainer (ty5142), who
+chose the sounds, colours and design, tested the app and reviewed the
+changes. This disclosure does not concern the original Star Big Title by
+GrakePch.

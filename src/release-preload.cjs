@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('settings', {
   previewSound: () => ipcRenderer.invoke('preview-sound'),
   adjustVolume: volume => ipcRenderer.invoke('adjust-volume',volume),
   adjustFrame: (key, value) => ipcRenderer.invoke('adjust-frame',key,value),
+  adjustColour: hue => ipcRenderer.invoke('adjust-colour',hue),
   testReadout: () => ipcRenderer.invoke('test-readout'),
   connect: secret => ipcRenderer.invoke('connect',secret),
   disconnect: () => ipcRenderer.invoke('disconnect'),

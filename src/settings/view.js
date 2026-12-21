@@ -8,6 +8,7 @@ import '@material/web/dialog/dialog.js'
 import '@material/web/switch/switch.js'
 import '@material/web/slider/slider.js'
 import { mdiGamepadVariantOutline, mdiKeyOutline, mdiEyeOutline, mdiEyeOffOutline, mdiFormatTitle, mdiTranslate, mdiVolumeHigh, mdiPlayCircleOutline, mdiArrowExpandAll } from '@mdi/js'
+import { hueToRgb, DEFAULT_HUE } from '../colour.cjs'
 
 const icons = {
   game:mdiGamepadVariantOutline, key:mdiKeyOutline, show:mdiEyeOutline,
@@ -28,6 +29,7 @@ const strings = {
     modes:['English','Chinese','English + Chinese'], preview:'Title preview',
     sound:'Title sound', volume:'Volume', previewSound:'Preview sound',
     frame:'Readout frame', test:'Show on screen', size:'Size', horizontal:'Left – right', vertical:'Top – bottom',
+    tint:'Match ship manufacturer colour', colour:'Colour', reset:'Reset', background:'Background',
     tray:'Closing this window keeps the app in the system tray.', about:'About',
     idle:'Disconnected', connecting:'Connecting', waiting:'Waiting for game', connected:'Connected',
     label:'Game Telemetry Passphrase', saved:'Saved passphrase', reuse:'Leave blank to reuse',
@@ -57,6 +59,7 @@ const strings = {
     modes:['英文','中文','英文 + 中文副标题'], preview:'标题预览',
     sound:'标题音效', volume:'音量', previewSound:'试听音效',
     frame:'信息框', test:'在屏幕上显示', size:'大小', horizontal:'左 – 右', vertical:'上 – 下',
+    tint:'按飞船制造商配色', colour:'颜色', reset:'重置', background:'背景',
     tray:'关闭窗口后，应用将在系统托盘中继续运行。', about:'关于',
     idle:'未连接', connecting:'连接中', waiting:'等待游戏', connected:'已连接',
     label:'游戏遥测口令', saved:'已保存口令', reuse:'留空使用已保存的口令',
@@ -85,7 +88,7 @@ const strings = {
 const $ = id => document.getElementById(id)
 const api = window.settings
 let current
-const FRAME = ['scale','x','y']
+const FRAME = ['scale','x','y','bg']
 const MINI = ['> LOCATION FIX ACQUIRED', '  SYS: STANTON  BODY: HURSTON  SAT: ARIAL', '  SITE: HDMS-BEZDEK',
   '  JURISDICTION: HURSTON DYNAMICS', '  GRAV 0.32G  TEMP -41C  RAD NOMINAL',
   '> MINING OUTPOST. LOW ATMOSPHERE. EVA SUIT ADVISED.']
@@ -99,6 +102,13 @@ function drawMini() {
   mini.style.top = Math.max(0, box.clientHeight - mini.offsetHeight) * $('y').value / 100 + 'px'
   $('scaleOut').value = $('scale').value + '%'
   $('xOut').value = $('x').value + '%'
+  $('bgOut').value = $('bg').value + '%'
+  mini.style.setProperty('--bg', $('bg').value / 100)
+  const rgb = hueToRgb($('hue').value).join(',')
+  // The preview's sample is on foot, so with matching on it shows green.
+  mini.style.setProperty('--mini-rgb', $('tint').selected ? hueToRgb(DEFAULT_HUE).join(',') : rgb)
+  $('hue').style.setProperty('--pick', `rgb(${rgb})`)
+  $('swatch').style.setProperty('--pick', `rgb(${rgb})`)
   $('yOut').value = $('y').value + '%'
 }
 new ResizeObserver(() => { if (current) drawMini() }).observe($('sample'))
@@ -109,7 +119,7 @@ function updateLevel() {
 }
 function render(state) {
   const syncVolume = current?.volume !== state.volume || state.error === 'settings'
-  const syncFrame = !current || FRAME.some(k => current[k] !== state[k]) || state.error === 'settings'
+  const syncFrame = !current || [...FRAME,'hue'].some(k => current[k] !== state[k]) || state.error === 'settings'
   current = state
   const { mode, ui, phase, error, saved } = state
   const t = strings[ui]
@@ -142,17 +152,24 @@ function render(state) {
   $('sample').ariaLabel = t.preview
   $('sound').ariaLabel = t.sound
   $('sound').selected = state.sound
+  $('tint').ariaLabel = t.tint
+  $('tint').selected = state.tint
+  // The colour bar only applies with manufacturer matching off.
+  $('hue').disabled = $('resetHue').disabled = state.tint
+  $('frameSection').querySelector('.colour').classList.toggle('off', state.tint)
   $('volume').ariaLabel = t.volume
   $('volume').disabled = !state.sound
   if (syncVolume) $('volume').value = state.volume
   $('previewSound').ariaLabel = $('previewSound').title = t.previewSound
   updateLevel()
-  if (syncFrame) for (const key of FRAME) $(key).value = state[key]
-  for (const key of FRAME) $(key).ariaLabel = t[{ scale:'size', x:'horizontal', y:'vertical' }[key]]
+  if (syncFrame) for (const key of [...FRAME,'hue']) $(key).value = state[key]
+  $('hue').ariaLabel = t.colour
+  for (const key of FRAME) $(key).ariaLabel = t[{ scale:'size', x:'horizontal', y:'vertical', bg:'background' }[key]]
   drawMini()
   document.querySelector('main').hidden = false
 }
 $('sound').addEventListener('change', () => api.change('sound',$('sound').selected))
+$('tint').addEventListener('change', () => { api.change('tint',$('tint').selected); drawMini() })
 // Let an active preview follow the drag, then persist once on commit.
 $('volume').addEventListener('input',() => {
   updateLevel()
@@ -165,6 +182,14 @@ for (const key of FRAME) {
   $(key).addEventListener('change', () => api.change(key, $(key).value))
 }
 $('testReadout').onclick = () => api.testReadout()
+$('hue').addEventListener('input', () => { drawMini(); api.adjustColour(Number($('hue').value)) })
+$('hue').addEventListener('change', () => api.change('hue', Number($('hue').value)))
+$('resetHue').onclick = () => {
+  $('hue').value = DEFAULT_HUE
+  drawMini()
+  api.adjustColour(DEFAULT_HUE)
+  api.change('hue', DEFAULT_HUE)
+}
 for (const id of ['mode','ui']) {
   $(id).addEventListener('segmented-button-set-selection',e => {
     if (e.detail.selected) api.change(id,e.detail.button.dataset.value)

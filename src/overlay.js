@@ -4,12 +4,13 @@ const arrival = document.querySelector('#arrival')
 const CHAR_MS = 14
 const LINE_MS = 110
 let active, typing
-let frame = { scale:100, x:3, y:92 }
+let frame = { scale:100, x:3, y:92, bg:100 }
 
 // Place the panel inside the window: x and y are percent of the free space,
 // so 0 is flush left/top and 100 flush right/bottom.
 function place() {
   container.style.setProperty('--scale', frame.scale / 100)
+  container.style.setProperty('--bg', (frame.bg ?? 100) / 100)
   const free = (outer, inner) => Math.max(0, outer - inner)
   container.style.left = free(innerWidth, container.offsetWidth) * frame.x / 100 + 'px'
   container.style.top = free(innerHeight, container.offsetHeight) * frame.y / 100 + 'px'
@@ -40,6 +41,9 @@ function measure(lines) {
   probe.remove()
   place()
 }
+window.titles.onColour(rgb => {
+  document.documentElement.style.setProperty('--rgb', rgb.join(','))
+})
 window.titles.onFrame(next => {
   frame = next
   if (active) measure(active.lines || [])

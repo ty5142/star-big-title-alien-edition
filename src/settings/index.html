@@ -50,6 +50,12 @@
         <md-slider id="x" min="0" max="100" step="1"></md-slider><output id="xOut" for="x"></output></div>
       <div class="slide"><label for="y" data-text="vertical"></label>
         <md-slider id="y" min="0" max="100" step="1"></md-slider><output id="yOut" for="y"></output></div>
+      <div class="slide"><label for="bg" data-text="background"></label>
+        <md-slider id="bg" min="0" max="100" step="5"></md-slider><output id="bgOut" for="bg"></output></div>
+      <div class="row tint"><label for="tint" data-text="tint"></label><md-switch id="tint"></md-switch></div>
+      <div class="slide colour"><label for="hue" data-text="colour"></label>
+        <input id="hue" type="range" min="0" max="359" step="1"><span id="swatch"></span>
+        <md-text-button id="resetHue" data-text="reset"></md-text-button></div>
     </section>
     <section class="row sound">
       <h2><svg data-icon="sound"></svg><label for="sound" data-text="sound"></label></h2>

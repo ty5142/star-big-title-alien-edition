@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('titles', {
   onVolume: callback => ipcRenderer.on('sound-volume', (_,volume) => callback(volume)),
   onPreview: callback => ipcRenderer.on('preview-sound', () => callback()),
   onLoops: callback => ipcRenderer.on('loops', (_,loops) => callback(loops)),
+  onColour: callback => ipcRenderer.on('colour', (_,rgb) => callback(rgb)),
   onFrame: callback => ipcRenderer.on('frame', (_,frame) => callback(frame)),
   ready: id => ipcRenderer.send('title-ready', id),
 })

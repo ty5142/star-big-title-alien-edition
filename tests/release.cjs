@@ -51,7 +51,7 @@ async function check() {
     page.on('pageerror',error=>errors.push(error.message))
     await page.locator('main').waitFor()
     assert.deepEqual(await page.evaluate(()=>Object.keys(window.settings).sort()),
-      ['adjustFrame','adjustVolume','change','connect','disconnect','forget','licenses','listen','previewSound','state','testReadout'])
+      ['adjustColour','adjustFrame','adjustVolume','change','connect','disconnect','forget','licenses','listen','previewSound','state','testReadout'])
   }
   const status = name=>page.locator('#status[data-phase="'+name+'"]').waitFor()
   const lang = async (group,value) => {

@@ -2,7 +2,7 @@
   "name": "star-big-title-alien",
   "productName": "Star Big Title Alien Edition",
   "description": "Alien-style location readouts for Star Citizen (fork of Star Big Title by GrakePch)",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "private": true,
   "main": "src/release.cjs",

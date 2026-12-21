@@ -36,7 +36,7 @@ function createOverlay() {
     const read = name => fs.readFileSync(path.join(__dirname, name))
     window.webContents.send('loops', { hum:read('hum.wav'), chatter:read('chatter.wav') })
   })
-  let id = 0, checking, timeout, live = false, visible = false
+  let id = 0, checking, timeout, live = false, visible = false, matchTint = true, base = [125,255,168]
 
   function hide(finishSound = false) {
     if (!live && !timeout && !pending) return
@@ -92,7 +92,7 @@ function createOverlay() {
     loaded.then(() => {
       if (token === id && !window.isDestroyed()) {
         window.webContents.send('title',
-          { ...readout(place, sample?.hierarchy, sample?.readings, mode), id:token })
+          { ...readout(place, sample?.hierarchy, sample?.readings, mode, matchTint, base), id:token })
       }
     })
     return true
@@ -116,6 +116,9 @@ function createOverlay() {
     return show(SAMPLE.at(-1), mode, bounds, { hierarchy:SAMPLE, readings:SAMPLE_READINGS })
   }
   return { show, hide, destroy, test, showing: () => visible,
+    setTint: on => { matchTint = on },
+    // Colour picked in settings; `live` also recolours a readout on screen.
+    setColour: (rgb, live) => { base = rgb; if (live) sound('colour', rgb) },
     setFrame: frame => sound('frame', frame),
     setVolume: volume => sound('sound-volume',volume),
     previewSound: () => sound('preview-sound'),

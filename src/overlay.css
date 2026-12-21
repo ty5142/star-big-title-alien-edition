@@ -8,20 +8,23 @@ body {
 /* A terminal panel in the lower left of the game window. */
 /* Size comes from --scale; left/top are set by overlay.js from the saved position. */
 .panel {
-  --scale:1; position:absolute; left:3vw; top:70vh; max-width:94vw;
+  --scale:1; --bg:1; position:absolute; left:3vw; top:70vh; max-width:94vw;
   font-size:calc(var(--scale) * max(16px, 3.3vh));
-  padding:.5em .65em .55em; border:1px solid rgba(var(--rgb),.35);
+  padding:.5em .65em .55em; border:1px solid rgba(var(--rgb),calc(.35 * var(--bg)));
   background:
-    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.28) 2px 3px),
-    radial-gradient(ellipse at 30% 40%, rgba(var(--rgb),.09), rgba(var(--rgb),.02)),
-    rgba(2,7,5,.84);
-  box-shadow:0 0 .7em rgba(var(--rgb),.18), inset 0 0 .9em rgba(var(--rgb),.10);
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,calc(.28 * var(--bg))) 2px 3px),
+    radial-gradient(ellipse at 30% 40%, rgba(var(--rgb),calc(.09 * var(--bg))), rgba(var(--rgb),calc(.02 * var(--bg)))),
+    rgba(2,7,5,calc(.84 * var(--bg)));
+  /* --bg (the Background slider) fades the panel and its border; text stays. */
+  box-shadow:0 0 .7em rgba(var(--rgb),calc(.18 * var(--bg))), inset 0 0 .9em rgba(var(--rgb),calc(.10 * var(--bg)));
   overflow:hidden; transform-origin:50% 50%;
 }
 .screen {
   font:inherit; font-size:1em; line-height:1.18; letter-spacing:.04em;
   white-space:pre-wrap; word-break:break-word;
-  text-shadow:0 0 .25em rgba(var(--rgb),.85), 0 0 .8em rgba(var(--rgb),.35);
+  /* The dark outline grows as the background fades, so text stays readable. */
+  text-shadow:0 0 .12em rgba(0,0,0,calc(.95 * (1 - var(--bg)))), 0 0 .3em rgba(0,0,0,calc(.6 * (1 - var(--bg)))),
+    0 0 .25em rgba(var(--rgb),.85), 0 0 .8em rgba(var(--rgb),.35);
 }
 .screen .prompt { color:var(--phosphor) }
 .screen .field { color:var(--dim) }
@@ -62,6 +65,6 @@ body {
 @keyframes flash-off { 0% { opacity:0 } 30% { opacity:.12 } 42% { opacity:.3 } 50%,100% { opacity:1 } }
 /* A faint refresh band rolling down the screen. */
 .panel::after { content:''; position:absolute; left:0; right:0; top:0; height:35%;
-  background:linear-gradient(to bottom, transparent, rgba(var(--rgb),.075) 55%, rgba(var(--rgb),.11) 62%, transparent);
+  background:linear-gradient(to bottom, transparent, rgba(var(--rgb),calc(.075 * var(--bg))) 55%, rgba(var(--rgb),calc(.11 * var(--bg))) 62%, transparent);
   animation:roll 6.5s linear .5s infinite; transform:translateY(-110%) }
 @keyframes roll { to { transform:translateY(310%) } }

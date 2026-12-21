@@ -1,3 +1,4 @@
+const { hueToRgb } = require('./colour.cjs')
 const { app, BrowserWindow, Menu, Tray, ipcMain, safeStorage } = require('electron')
 const path = require('node:path')
 const { preferences } = require('./preferences.cjs')
@@ -149,8 +150,11 @@ function create() {
     overlay.setVolume(prefs.value.sound ? volume / 100 : 0)
   }
   applySound()
-  const frame = () => ({ scale:prefs.value.scale, x:prefs.value.x, y:prefs.value.y })
+  const FRAME_KEYS = ['scale','x','y','bg']
+  const frame = () => ({ scale:prefs.value.scale, x:prefs.value.x, y:prefs.value.y, bg:prefs.value.bg })
   overlay.setFrame(frame())
+  overlay.setTint(prefs.value.tint)
+  overlay.setColour(hueToRgb(prefs.value.hue))
   function handle(channel, fn) {
     ipcMain.handle(channel, (event,...args) => {
       if (event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return
@@ -167,16 +171,26 @@ function create() {
     if (!prefs.set(key,value)) error = 'settings'
     else if (error === 'settings') error = ''
     if (key === 'sound' || key === 'volume') applySound()
-    if (['scale','x','y'].includes(key)) overlay.setFrame(frame())
+    if (FRAME_KEYS.includes(key)) overlay.setFrame(frame())
+    if (key === 'tint') overlay.setTint(prefs.value.tint)
+    if (key === 'hue') overlay.setColour(hueToRgb(prefs.value.hue))
     refresh()
   })
   handle('test-readout',() => { overlay.test(prefs.value.mode) })
   // Follow a slider while it moves; the value is saved on release.
   handle('adjust-frame',(key,value) => {
     const next = { ...frame(), [key]:value }
-    if (!['scale','x','y'].includes(key) || !prefs.valid(key,value)) return
+    if (!FRAME_KEYS.includes(key) || !prefs.valid(key,value)) return
     overlay.setFrame(next)
     if (!overlay.showing()) overlay.test(prefs.value.mode)
+  })
+  // Follow the colour bar while it moves, on a sample readout.
+  handle('adjust-colour',hue => {
+    if (!prefs.valid('hue',hue)) return
+    if (!overlay.showing()) {
+      overlay.setColour(hueToRgb(hue))
+      overlay.test(prefs.value.mode)
+    } else overlay.setColour(hueToRgb(hue), true)
   })
   handle('connect',connect)
   handle('disconnect',() => disconnect())

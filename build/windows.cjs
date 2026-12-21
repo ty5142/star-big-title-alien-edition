@@ -13,7 +13,7 @@ module.exports = {
   directories:{ output:'dist' },
   files:[
     'LICENSE','THIRD_PARTY_NOTICES.txt',
-    'src/{release,release-preload,preferences,passphrase,stream,telemetry,titles,readout,tints,game-window,replay-key,overlay,overlay-preload}.cjs',
+    'src/{release,release-preload,preferences,passphrase,stream,telemetry,titles,readout,tints,colour,game-window,replay-key,overlay,overlay-preload}.cjs',
     'src/{overlay.html,overlay.css,overlay.js,chime.wav,chatter.wav,lineend.wav,hum.wav,close.wav,data/locations.json,data/descriptions.json}',
     'src/settings/{app.ico,mark.svg,index.html,style.css,crusader.webp,bundle.js,LICENSES.txt}',
     'sdk/{LICENSE,NOTICE,sc/**/*.proto}',

@@ -31,6 +31,7 @@
 !/src/titles.cjs
 !/src/readout.cjs
 !/src/tints.cjs
+!/src/colour.cjs
 !/src/overlay.cjs
 !/src/overlay-preload.cjs
 !/src/overlay.html
